@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{ with site.GetPage "/main" }}
+    {{ range sort (.Resources.ByType "page") "Params.weight" }}
+      {{ if not .Draft }}
+        {{ partial (printf "main/sections/%s.html" .File.ContentBaseName) . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ define "page-styles" }}
+  {{ with resources.Match "css/home/*.css" }}
+    {{ $css := . | resources.Concat "css/home.css" | minify }}
+    <style>{{ $css.Content | safeCSS }}</style>
+  {{ end }}
+{{ end }}
