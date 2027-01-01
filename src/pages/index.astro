@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { NavBar } from "../components/NavBar/NavBar";
+import { IntroScreen } from "../sections/IntroScreen";
+import { About } from "../sections/About";
+import { TechStack } from "../sections/TechStack";
+import { Footer } from "../sections/Footer";
+---
+
+<Layout>
+    <NavBar client:load />
+    <IntroScreen client:load />
+    <About />
+    <TechStack />
+    <Footer />
+</Layout>

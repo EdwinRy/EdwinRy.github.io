@@ -1,0 +1,57 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/globals.css";
+import "@fortawesome/fontawesome-svg-core/styles.css";
+
+const { title = "Edwin Rybarczyk | Software Developer" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
+		<meta name="description" content="Edwin Rybarczyk software developer website" />
+		<meta name="creator" content="Edwin Rybarczyk" />
+		<meta name="publisher" content="Edwin Rybarczyk" />
+		<meta name="keywords"
+			content="Edwin, EdwinRy, Developer, Software, Edwin Rybarczyk, Fullstack" />
+
+		<meta property="og:title" content="Edwin Rybarczyk | Software Developer" />
+		<meta property="og:description" content="Edwin Rybarczyk software developer website" />
+		<meta property="og:url" content="https://edwinry.com" />
+		<meta property="og:site_name" content="Edwin Rybarczyk" />
+		<meta property="og:image" content="https://edwinry.com/img/Edwin.png" />
+		<meta property="og:image:width" content="250" />
+		<meta property="og:image:height" content="250" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:type" content="website" />
+
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/apple-icon.ico" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+
+		<script is:inline>
+			const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+			function syncTheme() {
+				let stored;
+				try {
+					stored = localStorage.getItem("theme");
+				} catch {
+					// Storage may be disabled.
+				}
+				const dark = stored === "dark" || (stored !== "light" && systemTheme.matches);
+				document.documentElement.classList.toggle("dark", dark);
+			}
+			syncTheme();
+			systemTheme.addEventListener("change", syncTheme);
+			window.addEventListener("storage", syncTheme);
+		</script>
+	</head>
+	<body class="h-full font-sans text-fg-1-light dark:text-fg-1-dark">
+		<slot />
+	</body>
+</html>

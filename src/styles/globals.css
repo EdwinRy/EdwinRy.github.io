@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-bg-1-dark: var(--color-zinc-900);
+  --color-bg-1-light: var(--color-zinc-100);
+  --color-bg-2-dark: #1e1e21;
+  --color-bg-2-light: var(--color-zinc-200);
+  --color-bg-3-dark: var(--color-zinc-950);
+  --color-bg-3-light: var(--color-zinc-400);
+  --color-fg-1-dark: var(--color-zinc-50);
+  --color-fg-1-light: var(--color-zinc-950);
+  --color-fg-2-dark: var(--color-zinc-500);
+  --color-fg-2-light: var(--color-zinc-600);
+  --color-fg-3-dark: var(--color-zinc-800);
+  --color-fg-3-light: var(--color-zinc-300);
+  --color-fg-4-dark: var(--color-zinc-300);
+  --color-fg-4-light: var(--color-zinc-800);
+  --color-accent-1-dark: var(--color-indigo-400);
+  --color-accent-1-light: var(--color-indigo-600);
+  --color-accent-2-dark: var(--color-indigo-300);
+  --color-accent-2-light: var(--color-indigo-500);
+  --color-accent-3-dark: var(--color-yellow-200);
+  --color-accent-3-light: var(--color-yellow-600);
+  --drop-shadow-2xl-dark: 0 8px 8px rgba(255, 255, 255, 0.3);
+  --drop-shadow-2xl-light: 0 8px 8px rgba(0, 0, 0, 0.3);
+  --drop-shadow-xl-dark: 0 4px 8px rgba(255, 255, 255, 0.1);
+  --drop-shadow-xl-light: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --drop-shadow-md-dark: 0 4px 6px rgba(255, 255, 255, 0.05);
+  --drop-shadow-md-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dark:root {
+  --drop-shadow-filter: drop-shadow(0 8px 8px rgba(255, 255, 255, 0.3));
+  --drop-shadow-filter-up: drop-shadow(0 18px 12px rgba(255, 255, 255, 0.2));
+}
+
+:root {
+  --drop-shadow-filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+  --drop-shadow-filter-up: drop-shadow(0 18px 12px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes rocketBounce {
+  0%, 100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0,0,0.2,1);
+    filter: var(--drop-shadow-filter);
+  }
+  
+  50% {
+    transform: translateY(-10px);
+    animation-timing-function: cubic-bezier(0.8,0,1,1);
+    filter: var(--drop-shadow-filter-up);
+  }
+}
+
+.hover\:rocketBounce:hover { animation: rocketBounce 700ms infinite; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-1-light);
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: var(--color-bg-1-dark);
+}
+
+button {
+  cursor: pointer;
+}
